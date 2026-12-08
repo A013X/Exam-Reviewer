@@ -1,4 +1,6 @@
-# Local development environment: `docker compose up`, then open http://localhost:5173
+# Run the whole app: `docker compose up --build`, then open http://localhost:5173
+# The code is copied into the images (no folders shared with your computer), so it
+# works the same on Windows, macOS and Linux. After changing code, run it again with --build.
 services:
   database:
     image: postgres:16-alpine
@@ -6,8 +8,6 @@ services:
       POSTGRES_DB: exam_reviewer
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
-    ports:
-      - "5432:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "exam_reviewer", "-U", "app"]
       interval: 2s
@@ -27,24 +27,15 @@ services:
     depends_on:
       database:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
-      - /app/vendor # keep the vendor folder installed in the image
-      - /app/var
 
   frontend:
-    image: node:22-alpine
-    working_dir: /app
-    command: sh -c "npm ci && npm run dev"
+    build: ./frontend
     environment:
       API_URL: http://backend:8000
     ports:
       - "5173:5173"
     depends_on:
       - backend
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
 
 volumes:
   database_data:

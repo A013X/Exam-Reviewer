@@ -1,0 +1,3 @@
+# Keep Unix line endings in every checkout, also on Windows, so scripts run inside Linux containers.
+* text=auto eol=lf
+*.png binary

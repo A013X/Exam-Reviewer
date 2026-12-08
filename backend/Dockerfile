@@ -13,7 +13,7 @@ COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-scripts --no-interaction --prefer-dist
 
 COPY . .
-RUN composer dump-autoload
+RUN composer dump-autoload && mkdir -p var && chmod -R a+rw var
 
 EXPOSE 8000
 

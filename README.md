@@ -74,6 +74,7 @@ docker compose exec backend php bin/console app:seed-demo   # optional demo data
 ```
 
 Then open <http://localhost:5173>. The API is on <http://localhost:8000/api/exams>.
+The code is copied into the images, so after changing it run `docker compose up --build` again.
 
 To enable reading answers from photos, create a `.env` file next to
 `compose.yaml` with `ANTHROPIC_API_KEY=...` before starting. Without a key the
