@@ -29,6 +29,14 @@ services:
 
 when@test:
     services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
         App\Assessment\Application\ExtractAnswers\AnswerExtractor:
             class: App\Tests\Doubles\FakeAnswerExtractor
             public: true
+
+        # Behat contexts are services so they can use the real application.
+        App\Tests\Behat\:
+            resource: '../tests/Behat/'
