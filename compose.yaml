@@ -1,0 +1,50 @@
+# Local development environment: `docker compose up`, then open http://localhost:5173
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: exam_reviewer
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "exam_reviewer", "-U", "app"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - database_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://app:app@database:5432/exam_reviewer?serverVersion=16&charset=utf8"
+      # Optional: set it in a .env file next to this one to enable reading answers from photos.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - /app/vendor # keep the vendor folder installed in the image
+      - /app/var
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev"
+    environment:
+      API_URL: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  database_data:
