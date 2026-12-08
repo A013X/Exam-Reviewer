@@ -1,0 +1,84 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --border: #dde2e8;
+  --primary: #2457c5;
+  --good: #1f7a4d;
+  --ok: #a86400;
+  --low: #b3261e;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 4px 0 20px; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 0 0 12px; }
+a { color: var(--primary); }
+
+.topbar {
+  display: flex; align-items: center; gap: 32px;
+  padding: 12px 24px; background: #12233f; color: white;
+}
+.brand { font-weight: 700; }
+.topbar nav { display: flex; gap: 16px; }
+.topbar a { color: #c9d6ef; text-decoration: none; }
+.topbar a.active { color: white; border-bottom: 2px solid white; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+.row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.grow { flex: 1; }
+.narrow { width: 90px; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; margin-bottom: 10px; }
+label.inline { flex-direction: row; align-items: center; gap: 8px; margin: 0; }
+input, select { font: inherit; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: white; }
+fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px; }
+.question-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+
+button, .button {
+  font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--primary);
+  background: var(--primary); color: white; cursor: pointer; text-decoration: none; display: inline-block;
+}
+button.secondary { background: white; color: var(--primary); }
+button.link { background: none; border: none; color: var(--low); padding: 8px 0; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.actions { margin-top: 12px; }
+
+.upload { border: 1px dashed var(--primary); border-radius: 6px; padding: 10px; color: var(--primary); cursor: pointer; }
+.upload input { border: none; padding: 4px 0; }
+
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+th { background: #eef1f5; font-size: 0.85rem; }
+td.correct { color: var(--good); }
+td.wrong { color: var(--low); text-decoration: line-through; }
+
+.muted { color: var(--muted); }
+.error { color: var(--low); }
+.success { color: var(--good); font-weight: 600; }
+.note { color: var(--ok); }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: white; }
+.badge.good { background: var(--good); }
+.badge.ok { background: var(--ok); }
+.badge.low { background: var(--low); }
+.tag { margin-left: 6px; font-size: 0.7rem; background: var(--low); color: white; border-radius: 4px; padding: 1px 5px; }
+
+.questions li { margin-bottom: 6px; }
+.stats { display: flex; gap: 16px; margin: 12px 0 16px; }
+.stats > div { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
+.stats .label { font-size: 0.8rem; color: var(--muted); }
+
+.chart { list-style: none; padding: 0; margin: 0; }
+.chart li { display: grid; grid-template-columns: 110px 1fr 50px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.chart-track { background: #eef1f5; border-radius: 4px; height: 14px; overflow: hidden; }
+.chart-bar { display: block; height: 100%; background: var(--primary); }
+.chart-value { font-size: 0.85rem; text-align: right; }
